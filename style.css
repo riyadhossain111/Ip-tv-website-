@@ -1,0 +1,640 @@
+/* ===== রুট ভেরিয়েবল ===== */
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121c;
+    --bg-card: #1a1a2e;
+    --bg-input: #2a2a44;
+    --text-primary: #fff;
+    --text-secondary: #aaa;
+    --gold: #ffd700;
+    --gold-glow: rgba(255, 215, 0, 0.15);
+    --border-color: #333;
+    --danger: #ff6b6b;
+    --success: #6bff6b;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+}
+
+.light-theme {
+    --bg-primary: #f0f0f0;
+    --bg-secondary: #ffffff;
+    --bg-card: #e8e8e8;
+    --bg-input: #d4d4d4;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --border-color: #ccc;
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== গ্লোবাল ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== স্প্ল্যাশ ===== */
+#splashScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#splashScreen.hide {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.splash-container {
+    text-align: center;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.splash-logo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.splash-logo {
+    font-size: 6rem;
+    animation: logoPulse 1.5s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 2;
+}
+
+.splash-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    border: 3px solid transparent;
+    border-top: 3px solid var(--gold);
+    border-right: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: ringSpin 2s linear infinite;
+}
+
+.splash-ring::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border: 2px solid transparent;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    border-radius: 50%;
+    animation: ringSpin 3s linear infinite reverse;
+}
+
+.splash-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin: 5px 0;
+    letter-spacing: 2px;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #ffd700, #f7971e, #ffd700);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.splash-subtitle {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.text-gold {
+    color: var(--gold);
+    -webkit-text-fill-color: var(--gold);
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.splash-loader {
+    width: 280px;
+    height: 4px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 30px auto 15px auto;
+}
+
+.splash-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffd700, #f7971e);
+    border-radius: 10px;
+    animation: progressLoad 3s ease forwards;
+}
+
+.splash-version {
+    color: #555;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+}
+
+.splash-ceo {
+    color: #444;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    border-top: 1px solid #1a1a2e;
+    padding-top: 12px;
+    display: inline-block;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@keyframes logoPulse {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.08);
+    }
+}
+@keyframes ringSpin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+@keyframes textGlow {
+    0% {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+    100% {
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+}
+@keyframes progressLoad {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* ===== হেডার ===== */
+.header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffd700, #f7971e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    -webkit-text-fill-color: var(--text-secondary);
+}
+
+.nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 8px 16px;
+    border-radius: 40px;
+}
+
+.nav a:hover {
+    color: var(--gold);
+    background: var(--gold-glow);
+}
+
+.nav .admin-link {
+    background: var(--gold);
+    color: #000;
+    border-radius: 40px;
+    padding: 8px 20px;
+}
+
+.nav .admin-link:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* ===== হিরো ===== */
+.hero {
+    padding: 60px 0;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.btn-gold:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px var(--gold-glow);
+}
+
+/* ===== প্লেয়ার ===== */
+.player-section {
+    padding: 30px 0;
+}
+
+.player-wrapper {
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.player-wrapper video {
+    width: 100%;
+    height: 500px;
+    display: block;
+    background: #0a0a0a;
+}
+
+.player-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    border-left: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===== চ্যানেল ===== */
+.channels-section {
+    padding: 30px 0 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.search-box input {
+    padding: 10px 20px;
+    border-radius: 60px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 1rem;
+    min-width: 200px;
+}
+
+.search-box input:focus {
+    outline: 2px solid var(--gold);
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 5px 0;
+}
+
+.category-filters::-webkit-scrollbar {
+    width: 4px;
+}
+.category-filters::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 20px;
+}
+
+.cat-btn {
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.cat-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.cat-btn.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+}
+
+.channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.channel-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.channel-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.channel-card.active {
+    border-color: var(--gold);
+    background: var(--gold-glow);
+}
+
+.channel-card .ch-icon {
+    font-size: 2.5rem;
+}
+
+.channel-card .ch-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.channel-card .ch-category {
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    background: var(--bg-input);
+    padding: 2px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.channel-card .live-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ff2d2d;
+    font-size: 0.5rem;
+    padding: 2px 10px;
+    border-radius: 30px;
+    font-weight: 700;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 60px 20px;
+    font-size: 1.1rem;
+}
+
+/* ===== ফুটার ===== */
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 40px 0 20px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3 {
+    font-size: 1.3rem;
+    color: var(--gold);
+}
+
+.footer-logo p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.footer-social a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== রেসপন্সিভ ===== */
+@media (max-width: 768px) {
+    .splash-title {
+        font-size: 2rem;
+    }
+    .splash-subtitle {
+        font-size: 1.3rem;
+    }
+    .splash-logo {
+        font-size: 4rem;
+    }
+    .splash-ring {
+        width: 90px;
+        height: 90px;
+    }
+    .splash-loader {
+        width: 200px;
+    }
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    .player-wrapper video {
+        height: 250px;
+    }
+    .channel-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box input {
+        width: 100%;
+        min-width: unset;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .nav {
+        justify-content: center;
+    }
+    .splash-title {
+        font-size: 1.5rem;
+    }
+    .splash-subtitle {
+        font-size: 1rem;
+    }
+    .splash-logo {
+        font-size: 3rem;
+    }
+    .splash-ring {
+        width: 70px;
+        height: 70px;
+    }
+    .channel-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+}

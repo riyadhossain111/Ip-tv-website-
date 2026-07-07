@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>RIYAD HOSSAIN IP TV PREMIUM</title>
+    <meta name="theme-color" content="#0a0a0f" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== স্প্ল্যাশ স্ক্রিন ===== -->
+    <div id="splashScreen">
+        <div class="splash-container">
+            <div class="splash-logo-wrapper">
+                <div class="splash-logo">📺</div>
+                <div class="splash-ring"></div>
+            </div>
+            <div class="splash-text">
+                <h1 class="splash-title"><span class="text-gradient">RIYAD HOSSAIN</span></h1>
+                <h2 class="splash-subtitle"><span class="text-gold">IP TV PREMIUM</span></h2>
+            </div>
+            <div class="splash-loader"><div class="splash-progress" id="progressBar"></div></div>
+            <div class="splash-version">v3.0 · LIVE</div>
+            <div class="splash-ceo">👑 CEO: RIYAD HOSSAIN</div>
+        </div>
+    </div>
+
+    <!-- ===== মেইন অ্যাপ ===== -->
+    <div id="mainApp" style="display:none;">
+
+        <!-- হেডার -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <h1>📺 RIYAD IP TV</h1>
+                    <span>Premium Live TV</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">হোম</a>
+                    <a href="admin.html" class="admin-link">⚙️ অ্যাডমিন</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- হিরো -->
+        <section class="hero">
+            <div class="container">
+                <h2>সেরা লাইভ টিভি অভিজ্ঞতা</h2>
+                <p>আপনার পছন্দের চ্যানেল দেখুন, যেকোনো সময়, যেকোনো জায়গায়</p>
+                <a href="admin.html" class="btn-gold">📂 M3U আপলোড করুন</a>
+            </div>
+        </section>
+
+        <!-- প্লেয়ার -->
+        <section class="player-section">
+            <div class="container">
+                <div class="player-wrapper">
+                    <video id="mainPlayer" controls autoplay playsinline></video>
+                    <div class="player-info" id="nowPlaying">
+                        <span>▶️</span> চ্যানেল সিলেক্ট করুন
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- চ্যানেল ব্রাউজ -->
+        <section class="channels-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3>📡 লাইভ চ্যানেল</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 চ্যানেল সার্চ..." oninput="renderChannels()" />
+                    </div>
+                </div>
+
+                <!-- ক্যাটাগরি ফিল্টার -->
+                <div class="category-filters" id="categoryFilters">
+                    <button class="cat-btn active" data-cat="All" onclick="filterByCategory('All')">📡 সব (0)</button>
+                </div>
+
+                <!-- চ্যানেল গ্রিড -->
+                <div class="channel-grid" id="channelGrid">
+                    <div class="empty-state">⏳ M3U আপলোড করুন (অ্যাডমিন প্যানেল)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ফুটার -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <h3>📺 RIYAD IP TV</h3>
+                        <p>Premium Live TV Experience</p>
+                    </div>
+                    <div class="footer-social">
+                        <a href="https://t.me/riyadhossain" target="_blank">📢 টেলিগ্রাম</a>
+                        <a href="https://facebook.com/riyadhossain" target="_blank">👤 ফেসবুক</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    © 2026 RIYAD HOSSAIN IP TV PREMIUM · CEO: RIYAD HOSSAIN
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
